@@ -1,0 +1,6 @@
+Crop,GrowthStage,OptimalTDS,OptimalPH
+Lettuce,Seedling,600,6.0
+Lettuce,Vegetative,800,6.0
+Tomato,Vegetative,1400,6.2
+Tomato,Flowering,2000,6.5
+Spinach,Vegetative,1200,6.0

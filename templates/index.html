@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hydroponics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 IoT Smart Hydroponic System</h1>
+        
+        <div id="sensor-data" class="card">
+            <h2>Live Sensor Data</h2>
+            <div class="stats">
+                <p>Temperature: <span id="temp">--</span> °C</p>
+                <p>Humidity: <span id="humidity">--</span> %</p>
+                <p>pH Level: <span id="pH">--</span></p>
+                <p>TDS Value: <span id="tds">--</span> ppm</p>
+                <p>Water Level: <span id="water_level">--</span></p>
+            </div>
+        </div>
+
+        <div id="manual-analysis" class="card">
+            <h2>Nutrient Analysis</h2>
+            <div class="manual-form">
+                <div class="input-row">
+                    <input type="text" id="cropName" placeholder="Crop (e.g. Lettuce)">
+                    <input type="text" id="growthStage" placeholder="Stage (e.g. Seedling)">
+                </div>
+                <div class="input-row">
+                    <input type="number" id="inputPH" step="0.1" placeholder="Enter pH">
+                    <input type="number" id="inputTDS" placeholder="Enter TDS">
+                </div>
+                <button class="btn-analyze" onclick="checkNutrients()">Check Nutrient Balance</button>
+            </div>
+            <div id="advice-output" class="result-box">
+                <em>Advice will appear here...</em>
+            </div>
+        </div>
+
+        <div id="growth-prediction" class="card">
+            <h2>AI Growth Prediction</h2>
+            <div class="manual-form">
+                <div class="input-row">
+                    <input type="number" id="predTemp" placeholder="Temp (°C)">
+                    <input type="number" id="predHum" placeholder="Humidity (%)">
+                </div>
+                <button class="btn-predict" onclick="predictGrowth()">Predict Growth Health</button>
+            </div>
+            <div id="growth-output" class="result-box">
+                <em>Prediction will appear here...</em>
+            </div>
+        </div>
+
+        <div id="controls" class="card">
+            <h2>Motor Controls</h2>
+            <div class="button-group">
+                <button class="btn-on" onclick="controlMotor('refill', 'ON')">Refill ON</button>
+                <button class="btn-off" onclick="controlMotor('refill', 'OFF')">Refill OFF</button>
+                <button class="btn-on" onclick="controlMotor('circulation', 'ON')">Circulation ON</button>
+                <button class="btn-off" onclick="controlMotor('circulation', 'OFF')">Circulation OFF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
